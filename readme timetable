@@ -1,0 +1,24 @@
+# 2024/2025 Academic Year Timetable — Submission
+
+## Project contents
+- `index.html` — Main HTML file containing the timetable table and semantic markup.
+- `style.css` — CSS stylesheet implementing the fixed, centered layout and styling.
+- `timetable_preview.png` — (You should add) a screenshot image of the rendered timetable used for the assignment preview.
+
+## Objective
+Recreate the 2024/2025 academic year timetable using HTML tables and CSS. The implementation uses `<table>`, `<thead>`, `<tbody>`, semantic `<th>` elements, and `rowspan`/`colspan` for breaks/lunch/end activities that span multiple year groups or columns.
+
+## Accessibility considerations
+- Table headers use `<th>` with `scope="col"` or `scope="row"` to assist screen readers.
+- A descriptive `summary` attribute is included on the table element.
+- Non-visible (screen-reader-only) heading (`h1.visually-hidden`) and table `caption` are included.
+- Break/Lunch/Activity cells include `aria-label` attributes describing the cell purpose.
+- README includes alt text information for the preview image (see below).
+
+## Timings and layout
+- Header row contains 13 time-slot columns from early morning to late afternoon. Break, lunch and end-activity slots are presented as narrower columns and are highlighted with distinct background colors.
+- For each weekday (MON-FRI), Year groups (Yr 7–Yr 11) are presented in separate rows. Where a break/lunch/end occurs for all year groups simultaneously, a single `<td>` uses `rowspan="5"` to span the year rows (vertical merging).
+- Horizontal merging (if needed) can be achieved via `colspan` on the desired `<td>` elements.
+
+## Files & submission
+1. Place all files in the folder format:
