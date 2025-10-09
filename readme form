@@ -1,0 +1,65 @@
+# Registration Form Styling Documentation
+
+This document outlines the design decisions and technical implementation details for the styled registration form.
+
+## 🗓️ Timetable Preview
+
+*(Placeholder: Replace this text with a descriptive alt text for your timetable image, e.g., "Screenshot of the 2024/2025 Academic Year Timetable for Years 7-11, showing daily schedules from Monday to Friday with specific subjects and break times.")*
+
+## 📝 CSS Implementation Notes
+
+### Styling Approach
+
+The styling adheres to a **modern, professional, and accessible design methodology**.
+
+* **Color Management:** All colors are defined using **CSS Custom Properties (variables)** in the `:root` selector. This ensures consistency, easy theme switching, and adherence to the specified color palette throughout the stylesheet.
+* **Layout:** The form is **centered horizontally** on the page using `display: flex` on the `body`. The form container (`<form>`) has a fixed `max-width` of **600px** and uses `box-shadow` to give it depth and elevation against the background.
+* **Typography:** The **Inter** Google Font is used for a clean, highly readable, and contemporary look. Font weights are strategically used for hierarchy (e.g., `700` for `<h1>`, `600` for `<legend>` and `<label>`).
+* **Accessibility:** Input fields and buttons are given a minimum `height` of **44px** to ensure they are touch-friendly. Focus states (`:focus`) provide a clear, visible indicator using `box-shadow`.
+
+### Color Palette
+
+The design strictly uses the following color codes defined as CSS variables:
+
+| Color Group | Variable Name | Hex Code | Purpose |
+| :--- | :--- | :--- | :--- |
+| **Primary** | `--color-primary-blue` | `#2563eb` | Main button, Legend text, Focus border |
+| | `--color-primary-dark` | `#1e40af` | `<h1>` text, Active submit button |
+| | `--color-primary-light` | `#3b82f6` | Submit button hover state |
+| **Base** | `--color-background` | `#f9fafb` | Body background color |
+| | `--color-white` | `#ffffff` | Form and input background |
+| | `--color-text-dark` | `#1f2937` | Standard text color |
+| | `--color-text-light` | `#6b7280` | Placeholder text, Helper text, Footer |
+| | `--color-border` | `#d1d5db` | Default input and fieldset border |
+| **Accent** | `--color-accent-purple` | `#8b5cf6` | Radio/Checkbox `accent-color`, Range thumb |
+| | `--color-error` | `#ef4444` | Reset button text/border |
+
+### Features Implemented (CSS Techniques Applied)
+
+| Feature Category | CSS Techniques Used |
+| :--- | :--- |
+| **Layout & Spacing** | `display: flex` (for centering), `max-width`, `margin: auto`, `padding`, `gap`, `box-sizing: border-box`. |
+| **Depth & Elevation** | `box-shadow` (on form container and focus states). |
+| **Form Inputs** | Custom styling for `select` dropdown using `appearance: none` and `background-image` (SVG). |
+| **Range Slider** | Complex pseudo-elements: `::-webkit-slider-runnable-track`, `::-webkit-slider-thumb`, `::-moz-range-track`, `::-moz-range-thumb`. |
+| **Interactive States** | `:hover`, `:focus`, `:active` pseudo-classes on buttons and inputs. |
+| **Transitions** | `transition: all 0.3s ease` is used extensively for smooth state changes on borders, shadows, and button background colors. |
+| **Accessibility** | `height: 44px` on interactive elements, clear `box-shadow` for `:focus` state. |
+| **Color Management** | `:root` variables (`--color-...`). |
+| **Responsiveness** | `@media` query to stack buttons (`.form-actions`) and adjust padding on screens **below 600px**. |
+
+## 💡 Design Decisions Explanation
+
+1.  **High Contrast Focus:** The use of **`--color-primary-blue` (`#2563eb`)** for the focus ring (`box-shadow`) provides a clear, high-contrast visual cue, improving accessibility and user experience.
+2.  **Visual Grouping:** The `<fieldset>` and `<legend>` elements are leveraged to visually group related inputs (Personal Information, Account Details, Preferences), making the form less overwhelming and improving cognitive flow.
+3.  **Distinct Buttons:** The **Register** button uses the **Primary Blue** scheme (filled) to signal the main action, while the **Clear** button uses an **Error Red** border (outlined) to signal a destructive or secondary action.
+4.  **Modern Input Styling:** Input fields use a subtle `border-radius: 6px` and soft transitions to achieve a modern, clean aesthetic that feels smooth and responsive.
+
+### Browser Compatibility
+
+The majority of the CSS used is widely supported.
+
+* **Custom Properties:** Supported by all major modern browsers.
+* **Range Slider Styling:** Requires **vendor prefixes** (e.g., `-webkit-` and `-moz-`) for cross-browser consistency for the `input[type="range"]` track and thumb.
+* **SVG Backgrounds:** The use of an inline SVG for the `select` dropdown arrow is a robust, cross-browser technique.
+* **Media Queries:** Standard `@media` queries are used for basic responsiveness, ensuring the layout adapts well to mobile views.
